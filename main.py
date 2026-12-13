@@ -57,7 +57,7 @@ ARTICLE_DIR.mkdir(exist_ok=True)
 # 3. 生成参数
 # =====================================================
 
-THREAD_COUNT = 10
+THREAD_COUNT = 5
 
 WAIT_MIN = 5
 WAIT_MAX = 10
