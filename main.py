@@ -17,7 +17,7 @@ from openai import OpenAI
 # 1. GLM 配置
 # =====================================================
 
-API_KEY = "b99b865fba2342719210d8c1e5a5ab7c.sj3FpH0b0lQXJ5Hd"
+API_KEY = "27306670cf644f4186a5b6a37beda1c2.1tWT0Ml8vBPZoszb"
 
 BASE_URL = "https://open.bigmodel.cn/api/paas/v4/"
 
