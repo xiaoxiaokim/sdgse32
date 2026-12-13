@@ -1,0 +1,37 @@
+
+name: Generate Articles
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run article generator
+        run: |
+          python main.py
+
+      - name: Package JSON articles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trvaq-articles
+          path: trvaq_articles/*.json
+          if-no-files-found: warn
+          retention-days: 30
